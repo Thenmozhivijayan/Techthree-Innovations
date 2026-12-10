@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techthree Innovations — Three Minds, One Vision</title>
+<script>
+  (function(){
+    try{
+      var saved = localStorage.getItem('ttiTheme');
+      if(saved === 'light') document.documentElement.setAttribute('data-theme','light');
+    }catch(e){}
+  })();
+</script>
+<meta name="claude:search" content="Techthree Innovations freelance studio portfolio site. A dark glassmorphic, liquid-glass, spatial-UI vertical-scroll landing page for a three-person full-stack dev team pitching to Indian and international clients. Hero, team cards, services, shipped projects with browser-mockup previews, process, tech stack, testimonials and a contact section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#07070D; --bg-elev:#0E0F19; --bg-soft:#13141F;
+    --ink:#F5F6FB; --text:#F5F6FB;
+    --dim:#A7A9C4; --dimmer:#787AA0;
+    --glass:rgba(255,255,255,.055); --glass-2:rgba(255,255,255,.1);
+    --border:rgba(255,255,255,.12); --edge-light:rgba(255,255,255,.32);
+    --accent:#9B8CFF; --accent-soft:rgba(155,140,255,.16);
+    --teal:#33E0C7; --teal-soft:rgba(51,224,199,.14);
+    --gold:#F3C14B; --gold-2:#F7D27A; --gold-soft:rgba(243,193,75,.16);
+    --shadow:0 24px 60px rgba(0,0,0,.5);
+    --blur:blur(22px);
+    --orb-op-1:.5; --orb-op-2:.35; --orb-op-3:.28; --orb-op-4:.22;
+    --nav-bg:rgba(10,10,16,.55); --menu-bg:rgba(14,15,25,.92); --field-bg:rgba(255,255,255,.05);
+    --radius:22px; --disp:'Plus Jakarta Sans','Segoe UI',sans-serif; --body:'Inter','Segoe UI',sans-serif;
+    transition:background-color .35s ease;
+  }
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --bg:#F3F4FB; --bg-elev:#FFFFFF; --bg-soft:#EAECF8;
+    --ink:#14152B; --text:#14152B;
+    --dim:#51526E; --dimmer:#6D6E8C;
+    --glass:rgba(255,255,255,.55); --glass-2:rgba(255,255,255,.8);
+    --border:rgba(20,21,50,.12); --edge-light:rgba(20,21,50,.28);
+    --accent:#6657E6; --accent-soft:rgba(102,87,230,.14);
+    --teal:#0E9488; --teal-soft:rgba(14,148,136,.14);
+    --gold:#C8860A; --gold-2:#E8A93B; --gold-soft:rgba(200,134,10,.16);
+    --shadow:0 20px 50px rgba(30,32,70,.1);
+    --orb-op-1:.22; --orb-op-2:.16; --orb-op-3:.14; --orb-op-4:.12;
+    --nav-bg:rgba(255,255,255,.6); --menu-bg:rgba(255,255,255,.95); --field-bg:rgba(20,21,50,.04);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.5; overflow-x:hidden; position:relative;}
+  button,input,select,textarea{font-family:var(--body);}
+  h1,h2{letter-spacing:-.035em;}
+  h3,.t-name{letter-spacing:-.015em;}
+  p{line-height:1.65;}
+  section{scroll-margin-top:84px; position:relative; z-index:1;}
+  img{max-width:100%; display:block;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important;}}
+
+  /* ===== Spatial background orbs (liquid-glass depth) ===== */
+  .orb-field{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+  .orb{position:absolute; border-radius:50%; filter:blur(90px); transition:opacity .35s ease, background-color .35s ease;}
+  .orb-1{width:560px; height:560px; background:var(--accent); top:-160px; left:-120px; opacity:var(--orb-op-1);}
+  .orb-2{width:480px; height:480px; background:var(--teal); top:30vh; right:-160px; opacity:var(--orb-op-2);}
+  .orb-3{width:520px; height:520px; background:var(--gold); bottom:-200px; left:20vw; opacity:var(--orb-op-3);}
+  .orb-4{width:420px; height:420px; background:var(--accent); bottom:10vh; right:10vw; opacity:var(--orb-op-4);}
+
+  /* ===== Shared liquid-glass panel ===== */
+  .glass{
+    background:var(--glass);
+    backdrop-filter:var(--blur) saturate(160%);
+    -webkit-backdrop-filter:var(--blur) saturate(160%);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
+    border-radius:var(--radius);
+  }
+</style>
+</head>
+<body>
+
+<div class="orb-field"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div></div>
+
+<!-- ===== Nav ===== -->
+<style>
+  .nav{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:14px 28px; background:var(--nav-bg); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid var(--border); transition:background-color .35s ease;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--disp); font-weight:800; font-size:1.05rem; letter-spacing:.01em; color:var(--ink);}
+  .brand-mark{width:32px; height:32px; border-radius:10px; background:#fff; position:relative; flex:none; box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .brand-mark span{position:absolute; width:17px; height:17px; border-radius:50%; mix-blend-mode:multiply;}
+  .brand-mark .b1{background:var(--accent); top:3px; left:8px;}
+  .brand-mark .b2{background:var(--teal); bottom:3px; left:3px;}
+  .brand-mark .b3{background:var(--gold); bottom:3px; right:3px;}
+  .nav-links{display:flex; gap:28px; list-style:none;}
+  .nav-links a{color:var(--dim); text-decoration:none; font-size:.92rem; font-weight:600; transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-right{display:flex; align-items:center; gap:14px;}
+  .theme-toggle{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%;
+    background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--border); color:var(--text); font-size:1.02rem; cursor:pointer; flex:none; transition:transform .2s, border-color .2s;}
+  .theme-toggle:hover{transform:translateY(-1px); border-color:var(--edge-light);}
+  .nav-cta{padding:9px 20px; border-radius:999px; background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#2b2206; font-weight:800; font-size:.85rem; text-decoration:none; white-space:nowrap; box-shadow:0 8px 20px rgba(243,193,75,.28);}
+  .nav-cta:hover{filter:brightness(1.05);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text); font-size:1.4rem; cursor:pointer;}
+  @media (max-width:760px){
+    .nav-links{position:fixed; top:62px; right:16px; left:16px; flex-direction:column; gap:0;
+      background:var(--menu-bg); backdrop-filter:blur(18px); border:1px solid var(--border); border-radius:16px; padding:8px; box-shadow:var(--shadow);
+      display:none;}
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:12px 14px; border-radius:10px;}
+    .nav-links a:hover{background:var(--glass-2);}
+    .nav-cta{display:none;}
+    .nav-toggle{display:block;}
+  }
+  @media (max-width:480px){
+    .nav{padding:12px 14px; gap:8px;}
+    .brand{font-size:.85rem; gap:7px;}
+    .brand-mark{width:26px; height:26px;}
+    .nav-right{gap:8px;}
+    .theme-toggle{width:32px; height:32px; font-size:.85rem;}
+    .nav-toggle{font-size:1.2rem;}
+  }
+</style>
+<header class="nav">
+  <div class="brand"><div class="brand-mark"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>Techthree Innovations</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">🌙</button>
+    <a class="nav-cta" href="#contact">Start a project</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<!-- ===== 1. Hero ===== -->
+<style>
+  #hero{min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:120px 24px 60px;}
+  .eyebrow{font-family:var(--body); font-weight:700; letter-spacing:.2em; font-size:.72rem; color:var(--teal); text-transform:uppercase; margin-bottom:22px;
+    background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--border); padding:9px 18px; border-radius:999px;}
+  #hero h1{font-family:var(--disp); font-weight:800; font-size:clamp(2.4rem,7vw,5.2rem); line-height:1.05; text-wrap:balance; max-width:16ch; color:var(--ink);}
+  #hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero-sub{margin-top:24px; font-size:clamp(1.05rem,2vw,1.35rem); color:var(--dim); max-width:46ch; text-wrap:balance;}
+  .hero-stats{margin-top:40px; display:flex; gap:clamp(20px,5vw,30px); flex-wrap:wrap; justify-content:center;}
+  .hero-stats .stat{text-align:center; padding:14px 22px; border-radius:16px; background:var(--glass); backdrop-filter:blur(16px); border:1px solid var(--border);}
+  .hero-stats .stat b{display:block; font-family:var(--disp); font-size:clamp(1.3rem,2.4vw,1.7rem); font-weight:800; color:var(--teal);}
+  .hero-stats .stat span{font-size:.72rem; color:var(--dimmer); font-weight:600;}
+  .hero-ctas{margin-top:38px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center;}
+  .btn{padding:14px 28px; border-radius:999px; font-weight:700; font-size:.95rem; text-decoration:none; transition:transform .2s, box-shadow .2s, filter .2s; display:inline-flex; align-items:center; gap:8px;}
+  .btn-primary{background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#2b2206; box-shadow:0 14px 30px rgba(243,193,75,.28);}
+  .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.05);}
+  .btn-ghost{background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--border); color:var(--text); }
+  .btn-ghost:hover{background:var(--glass-2); border-color:var(--edge-light);}
+  .scroll-cue{position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--dimmer); text-decoration:none; font-size:.72rem; letter-spacing:.15em; text-transform:uppercase;}
+  .scroll-cue .arrow{width:22px; height:22px; border-right:2px solid var(--dimmer); border-bottom:2px solid var(--dimmer); transform:rotate(45deg); animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0);} 50%{transform:rotate(45deg) translate(5px,5px);}}
+  @media (max-width:480px){
+    #hero{padding:100px 18px 50px; min-height:auto;}
+    .eyebrow{font-size:.6rem; letter-spacing:.14em; padding:7px 14px; margin-bottom:16px; line-height:1.5;}
+    #hero h1{font-size:clamp(1.9rem,9vw,2.6rem); max-width:13ch;}
+    .hero-sub{font-size:.92rem; margin-top:16px; max-width:34ch;}
+    .hero-stats{margin-top:26px; width:100%; max-width:360px; margin-left:auto; margin-right:auto;
+      display:grid; grid-template-columns:1fr 1fr; gap:0;
+      background:var(--field-bg); border:1px solid var(--border); border-radius:16px; overflow:hidden;}
+    .hero-stats .stat{padding:18px 10px; border-radius:0; background:none; border:none;
+      border-right:1px solid var(--border); border-bottom:1px solid var(--border);}
+    .hero-stats .stat:nth-child(2n){border-right:none;}
+    .hero-stats .stat:nth-child(n+3){border-bottom:none;}
+    .hero-stats .stat b{font-size:1.3rem; color:var(--gold);}
+    .hero-stats .stat span{font-size:.68rem; line-height:1.3; display:block; margin-top:4px;}
+    .hero-ctas{margin-top:26px; gap:10px;}
+    .btn{padding:12px 20px; font-size:.84rem;}
+    .scroll-cue{display:none;}
+  }
+</style>
+<section id="hero">
+  <div class="eyebrow">Full-Stack Studio · India &amp; Worldwide</div>
+  <h1>Three Minds, <span class="grad">One Vision</span></h1>
+  <p class="hero-sub">We turn ideas into digital experiences — fast, tested, production-ready web products for founders, shops and clinics, wherever they are.</p>
+  <div class="hero-stats">
+    <div class="stat"><b>3</b><span>Founders, 1 studio</span></div>
+    <div class="stat"><b>2+</b><span>Live client products</span></div>
+    <div class="stat"><b>15+</b><span>Technologies in daily use</span></div>
+    <div class="stat"><b>IN / Intl.</b><span>Clients served</span></div>
+  </div>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#work">See our work</a>
+    <a class="btn btn-ghost" href="#contact">Start a project →</a>
+  </div>
+  <a class="scroll-cue" href="#team"><span>Explore</span><span class="arrow"></span></a>
+</section>
+
+
+
+
+<!-- ===== 2. Team ===== -->
+<style>
+  #team{padding:120px 24px; max-width:1180px; margin:0 auto;}
+  .sec-head{text-align:center; max-width:52ch; margin:0 auto 56px;}
+  .sec-eyebrow{font-weight:700; letter-spacing:.2em; font-size:.7rem; color:var(--teal); text-transform:uppercase; margin-bottom:12px;}
+  .sec-head h2{font-family:var(--disp); font-weight:800; font-size:clamp(1.8rem,4vw,2.6rem); text-wrap:balance; color:var(--ink);}
+  .sec-head p{margin-top:12px; color:var(--dim);}
+  .team-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .tcard{padding:30px 26px; transition:transform .25s, border-color .25s;}
+  .tcard:hover{transform:translateY(-6px); border-color:var(--edge-light);}
+  .t-avatar{width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    font-family:var(--disp); font-weight:800; font-size:1.2rem; color:#0d0d16; margin-bottom:18px;}
+  .t-name{font-family:var(--disp); font-weight:700; font-size:1.15rem; color:var(--ink);}
+  .t-role{color:var(--teal); font-size:.85rem; font-weight:700; margin-top:4px;}
+  .t-bio{font-size:.87rem; color:var(--dim); margin-top:14px;}
+  .t-skills{display:flex; flex-wrap:wrap; gap:6px; margin-top:16px;}
+  .chip{font-size:.68rem; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid var(--border); background:var(--field-bg); color:var(--teal);}
+  .t-links{display:flex; gap:10px; margin-top:16px;}
+  .t-links a{font-size:.72rem; font-weight:700; color:var(--text); text-decoration:none; padding:6px 10px; border-radius:8px; border:1px solid var(--border);}
+  .t-links a:hover{background:var(--glass-2); border-color:var(--edge-light);}
+  @media (max-width:900px){.team-grid{grid-template-columns:1fr;}}
+</style>
+<section id="team">
+  <div class="sec-head">
+    <div class="sec-eyebrow">The Team</div>
+    <h2>Three Minds, One Powerful Team</h2>
+    <p>Three engineers who met at VIT Vellore, now building and shipping products for shops, clinics, restaurants, tutors and startups — in India and across borders.</p>
+  </div>
+  <div class="team-grid">
+
+    <div class="tcard glass">
+      <div class="t-avatar" style="background:linear-gradient(135deg,#B3A8FF,#9B8CFF);">TV</div>
+      <div class="t-name">Thenmozhi V</div>
+      <div class="t-role">Co-founder &amp; Full-Stack Developer</div>
+      <p class="t-bio">M.Tech (Integrated) Software Engineering, VIT Vellore. Builds full-stack apps end to end and backs them with automated test suites — Microsoft Power BI certified for the dashboards clients actually read.</p>
+      <div class="t-skills">
+        <span class="chip">MERN</span><span class="chip">Java Spring Boot</span><span class="chip">Selenium</span><span class="chip">JUnit</span><span class="chip">CI/CD</span><span class="chip">Power BI</span>
+      </div>
+      <div class="t-links">
+        <a href="mailto:thenmozhivijayan70@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/thenmozhivijayan13" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Thenmozhivijayan" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="tcard glass">
+      <div class="t-avatar" style="background:linear-gradient(135deg,#5FEFDB,#33E0C7);">KP</div>
+      <div class="t-name">Kanimozhi P</div>
+      <div class="t-role">Co-founder &amp; Full-Stack Developer</div>
+      <p class="t-bio">M.Tech Software Engineering, VIT Vellore, and a published researcher in Applied Computational Intelligence and Soft Computing. Ships real-time, cloud-deployed products end to end.</p>
+      <div class="t-skills">
+        <span class="chip">MERN</span><span class="chip">Spring Boot</span><span class="chip">Docker</span><span class="chip">Cloud Deploy</span><span class="chip">Real-time Systems</span>
+      </div>
+      <div class="t-links">
+        <a href="mailto:kanimozhiparthiban12@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/kanimozhi-parthiban-a41809334" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Kanimozhiparthiban1012" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="tcard glass">
+      <div class="t-avatar" style="background:linear-gradient(135deg,#F7D27A,#F3C14B);">BK</div>
+      <div class="t-name">A. Bharani Kumar</div>
+      <div class="t-role">Co-founder &amp; Full-Stack Developer</div>
+      <p class="t-bio">Integrated M.Tech, VIT Vellore. Associate Software Engineer at Kotak Mahindra Bank, building full-stack apps and automating data platforms on AWS.</p>
+      <div class="t-skills">
+        <span class="chip">Java / Spring Boot</span><span class="chip">React</span><span class="chip">AWS</span><span class="chip">Airflow</span><span class="chip">OAuth 2.0</span>
+      </div>
+      <div class="t-links">
+        <a href="mailto:bharanikumarbk2004@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/bharani-kumar-a-5b885b25a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Bharani2004" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 4. Services ===== -->
+<style>
+  #services{padding:40px 24px 120px; max-width:1180px; margin:0 auto;}
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .svc{padding:28px; transition:transform .25s, border-color .25s;}
+  .svc:hover{transform:translateY(-5px); border-color:var(--edge-light);}
+  .svc-icon{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:var(--accent-soft); font-weight:800; font-family:var(--disp); color:var(--accent); margin-bottom:16px;}
+  .svc h3{font-family:var(--disp); font-size:1.08rem; font-weight:700; color:var(--ink);}
+  .svc p{margin-top:8px; font-size:.88rem; color:var(--dim);}
+  @media (max-width:900px){.svc-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.svc-grid{grid-template-columns:1fr;}}
+</style>
+<section id="services">
+  <div class="sec-head">
+    <div class="sec-eyebrow">What We Do</div>
+    <h2>Our Services</h2>
+    <p>End-to-end digital solutions designed to simplify businesses, accelerate growth, and turn ideas into reality.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc glass"><div class="svc-icon">{ }</div><h3>Full-Stack Web Development</h3><p>Custom web applications built with modern technologies, delivering seamless functionality, performance and scalable solutions.</p></div>
+    <div class="svc glass"><div class="svc-icon" style="background:var(--teal-soft); color:var(--teal);">⌁</div><h3>Business Website Development</h3><p>Professional, responsive and SEO-friendly websites that strengthen your online presence and help attract more customers.</p></div>
+    <div class="svc glass"><div class="svc-icon" style="background:var(--gold-soft); color:var(--gold);">⇄</div><h3>E-Commerce Solutions</h3><p>Feature-rich online stores with secure payment integration, product management, shopping carts and order tracking.</p></div>
+    <div class="svc glass"><div class="svc-icon">✓</div><h3>Automation &amp; Integrations</h3><p>Streamline business operations through workflow automation, API integrations, WhatsApp automation and smart digital solutions.</p></div>
+    <div class="svc glass"><div class="svc-icon" style="background:var(--teal-soft); color:var(--teal);">☁</div><h3>Cloud &amp; Data Solutions</h3><p>Reliable cloud deployment, database management, analytics dashboards and data-driven solutions for better business decisions.</p></div>
+    <div class="svc glass"><div class="svc-icon" style="background:var(--gold-soft); color:var(--gold);">↻</div><h3>Maintenance &amp; Technical Support</h3><p>Keep your digital platforms running smoothly with regular updates, bug fixes, performance improvements and ongoing technical support.</p></div>
+  </div>
+</section>
+
+<!-- ===== 5. Projects ===== -->
+<style>
+  #work{padding:40px 24px 120px; max-width:1180px; margin:0 auto;}
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:34px;}
+  .proj{border-radius:var(--radius); overflow:hidden; background:var(--glass);
+    backdrop-filter:var(--blur) saturate(160%); -webkit-backdrop-filter:var(--blur) saturate(160%);
+    border:1px solid var(--border); box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
+    transition:transform .25s, border-color .25s;}
+  .proj:hover{transform:translateY(-4px); border-color:var(--edge-light);}
+  .proj-cover{padding:24px 24px 0;}
+  .proj-browser{height:36px; background:var(--field-bg); padding:0 15px; display:flex; align-items:center; gap:16px; border:1px solid var(--border); border-radius:10px 10px 0 0;}
+  .proj-dots{display:flex; gap:8px; flex:none;}
+  .proj-dots span{width:9px; height:9px; border-radius:50%; background:var(--border);}
+  .proj-url{font-size:.8rem; color:var(--dimmer); font-family:var(--body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  /* Clip each website preview from the supplied reference without distorting it. */
+  .proj-mock{aspect-ratio:582 / 254; position:relative; overflow:hidden; background:#fff; border:1px solid var(--border); border-top:none;}
+  .proj-mock img{position:absolute; width:238.14433%; max-width:none; height:auto; top:-37.79528%; pointer-events:none;}
+  .proj-mock--niks img{left:-9.96564%;}
+  .proj-mock--herblab img{left:-128.86598%;}
+  .proj-info{padding:28px 24px 28px; border-top:1px solid var(--border);}
+  .proj-live{display:inline-flex; align-items:center; gap:7px; font-size:.72rem; font-weight:700; letter-spacing:.06em; color:#6EE7B7; text-transform:uppercase; margin-bottom:14px;}
+  .proj-live i{width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 8px #34D399;}
+  .proj-info h3{font-family:var(--disp); font-size:1.28rem; font-weight:700; color:var(--ink);}
+  .proj-info p{margin-top:10px; font-size:.88rem; color:var(--dim);}
+  .proj-chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .proj-chip{font-size:.76rem; font-weight:600; padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:var(--field-bg); color:var(--dim);}
+  .proj-cta{margin-top:22px; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:12px;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#2b2206; font-weight:800; font-size:.86rem; text-decoration:none; box-shadow:0 10px 24px rgba(243,193,75,.25);}
+  .proj-cta:hover{filter:brightness(1.05); transform:translateY(-2px);}
+  .proj-cta:focus-visible{outline:2px solid var(--gold-2); outline-offset:4px;}
+  @media (max-width:800px){.proj-grid{grid-template-columns:1fr;}}
+  @media (max-width:480px){.proj-cover{padding:18px 18px 0;} .proj-info{padding:24px 20px;} .proj-browser{gap:12px; padding:0 10px;} .proj-url{font-size:.7rem;}}
+</style>
+<section id="work">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Projects Completed</div>
+    <h2>Shipped, Live, In Use</h2>
+    <p>The stack and story behind each project we've built.</p>
+  </div>
+  <div class="proj-grid">
+
+    <div class="proj">
+      <div class="proj-cover">
+        <div class="proj-browser">
+          <div class="proj-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="proj-url">nikscosmetics.com</div>
+        </div>
+        <div class="proj-mock proj-mock--niks">
+          <img src="assets/project-cover-reference.png" width="1386" height="420" alt="NikS Cosmetics homepage with its pink cosmetics collection" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-live"><i></i>LIVE</div>
+        <h3>NikS Cosmetics</h3>
+        <p>D2C storefront for a handmade cosmetics brand, with a product catalogue, shopping cart, dark/light mode and a WhatsApp-based order flow.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">HTML/CSS/JS</span><span class="proj-chip">Shopping Cart</span><span class="proj-chip">Dark Mode</span><span class="proj-chip">WhatsApp Checkout</span>
+        </div>
+        <a class="proj-cta" href="https://www.nikscosmetics.com" target="_blank" rel="noopener">View live ↗</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-cover">
+        <div class="proj-browser">
+          <div class="proj-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="proj-url">mahadharshniherblab.com</div>
+        </div>
+        <div class="proj-mock proj-mock--herblab">
+          <img src="assets/project-cover-reference.png" width="1386" height="420" alt="Mahadharshni Herblab homepage with its green and gold logo" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="proj-info">
+        <div class="proj-live"><i></i>LIVE</div>
+        <h3>Mahadharshni Herblab</h3>
+        <p>E-commerce site for a herbal wellness brand's pain relief, hair care and skin care products, with secure checkout and OTP login.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">React</span><span class="proj-chip">Node.js/Express</span><span class="proj-chip">Razorpay</span><span class="proj-chip">Cloudinary</span>
+        </div>
+        <a class="proj-cta" href="https://www.mahadharshniherblab.com" target="_blank" rel="noopener">View live ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 6. Process ===== -->
+<style>
+  #process{padding:40px 24px 120px; max-width:1180px; margin:0 auto;}
+  .proc-row{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative;}
+  .proc{padding:26px; text-align:center;}
+  .proc-num{font-family:var(--disp); font-weight:800; font-size:.78rem; color:var(--teal); letter-spacing:.1em; display:inline-block; padding:6px 10px; background:var(--teal-soft); border-radius:8px;}
+  .proc h3{font-family:var(--disp); font-weight:700; margin-top:10px; font-size:1.05rem; color:var(--ink);}
+  .proc p{font-size:.84rem; color:var(--dim); margin-top:8px;}
+  @media (max-width:900px){.proc-row{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.proc-row{grid-template-columns:1fr;}}
+</style>
+<section id="process">
+  <div class="sec-head">
+    <div class="sec-eyebrow">How We Work</div>
+    <h2>Our Working Process</h2>
+    <p>A clear and collaborative approach that transforms your ideas into reliable digital products.</p>
+  </div>
+  <div class="proc-row">
+    <div class="proc glass"><div class="proc-num">01 · DISCOVERY</div><h3>Understand Your Requirements</h3><p>We understand your business goals, target audience, challenges and expectations to define the right solution.</p></div>
+    <div class="proc glass"><div class="proc-num">02 · PLANNING &amp; DESIGN</div><h3>Plan &amp; Design</h3><p>We create project plans, wireframes, UI/UX designs and define the technology stack to establish a clear development roadmap.</p></div>
+    <div class="proc glass"><div class="proc-num">03 · DEVELOPMENT &amp; TESTING</div><h3>Build &amp; Validate</h3><p>Our team develops the solution, integrates essential features and performs testing to ensure quality, security and performance.</p></div>
+    <div class="proc glass"><div class="proc-num">04 · DEPLOYMENT</div><h3>Launch &amp; Support</h3><p>We deploy your project, configure hosting and provide ongoing maintenance and technical support after launch.</p></div>
+  </div>
+</section>
+
+
+
+<!-- Technology tiles inspired by the supplied reference. -->
+<style>
+  #tech{max-width:1132px; margin:0 auto 56px; padding:28px 20px 22px; text-align:center;
+    border:1px solid var(--border); border-radius:24px;
+    background:radial-gradient(ellipse at 50% 45%,var(--teal-soft),transparent 65%), var(--glass);
+    backdrop-filter:var(--blur) saturate(160%); -webkit-backdrop-filter:var(--blur) saturate(160%);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08); overflow:hidden;}
+  #tech h2{font-family:var(--disp); font-size:clamp(1.15rem,2.4vw,1.75rem); line-height:1.2; color:var(--text); text-wrap:balance;}
+  #tech h2::after{content:''; display:block; width:80px; height:3px; border-radius:4px; background:var(--teal); margin:12px auto 20px;}
+  .tech-tiles{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:490px; padding:0; margin:0 auto; list-style:none;}
+  .tech-tile{flex:0 0 calc((100% - 40px) / 5); min-width:0; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    padding:9px 4px; border-radius:12px; border:1px solid var(--border); background:var(--field-bg);
+    box-shadow:inset 0 1px 0 var(--edge-light); transition:border-color .2s,transform .2s;}
+  .tech-tile:hover{border-color:var(--teal); transform:translateY(-3px);}
+  .tech-logo{width:32px; height:32px; object-fit:contain;}
+  .tech-logo--github{filter:invert(1);}
+  .tech-logo--aws{background:#F5F6FB; border-radius:8px; padding:4px;}
+  :root[data-theme="light"] .tech-logo--github{filter:none;}
+  .tech-tile span{font-family:var(--body); font-size:.67rem; font-weight:600; line-height:1.3; color:var(--text);}
+  .tech-caption{color:var(--dim); font-size:.74rem; margin-top:16px;}
+  @media(max-width:1180px){#tech{margin-left:24px; margin-right:24px;}}
+  @media(max-width:480px){#tech{padding:24px 12px 20px; margin:0 16px 44px; border-radius:18px;}
+    .tech-tiles{gap:8px;} .tech-tile{flex-basis:calc((100% - 24px) / 4); min-height:66px; padding:8px 3px; border-radius:10px; gap:5px;}
+    .tech-logo{width:28px; height:28px;} .tech-tile span{font-size:.62rem;}
+    #tech h2::after{margin-bottom:16px;}}
+  @media(max-height:550px) and (min-width:600px){
+    #tech{padding-top:20px; padding-bottom:18px;}
+    .tech-tiles{max-width:940px;} .tech-tile{flex-basis:calc((100% - 90px) / 10);}
+  }
+</style>
+<section id="tech" aria-labelledby="tech-title">
+  <h2 id="tech-title">Technologies We Work With Daily</h2>
+  <ul class="tech-tiles" role="list">
+    <li class="tech-tile"><img class="tech-logo tech-logo--html" src="assets/tech/html.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>HTML</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--css" src="assets/tech/css.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>CSS</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--javascript" src="assets/tech/javascript.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>JavaScript</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--react" src="assets/tech/react.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>React.js</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--node" src="assets/tech/node.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Node.js</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--express" src="assets/tech/express.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Express</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--java" src="assets/tech/java.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Java</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--python" src="assets/tech/python.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Python</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--databases" src="assets/tech/databases.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Databases</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--sheets" src="assets/tech/sheets.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Google Sheets</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--razorpay" src="assets/tech/razorpay.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Razorpay</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--cloudinary" src="assets/tech/cloudinary.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Cloudinary</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--resend" src="assets/tech/resend.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Resend</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--jwt" src="assets/tech/jwt.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>JWT</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--cloudflare" src="assets/tech/cloudflare.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Cloudflare</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--render" src="assets/tech/render.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Render</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--git" src="assets/tech/git.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Git</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--github" src="assets/tech/github.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>GitHub</span></li>
+    <li class="tech-tile"><img class="tech-logo tech-logo--meta" src="assets/tech/meta.svg" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Meta Pixel</span></li>
+  </ul>
+  <p class="tech-caption">The right stack for every project. Database selected to suit your needs.</p>
+</section>
+
+<!-- ===== 9. Contact ===== -->
+<style>
+  #contact{padding:40px 24px 60px; max-width:1180px; margin:0 auto;}
+  .contact-wrap{display:grid; grid-template-columns:1fr 1.3fr; gap:30px;}
+  .contact-card{padding:30px;}
+  .contact-card h3{font-family:var(--disp); font-size:1.1rem; margin-bottom:6px; color:var(--ink);}
+  .contact-card > p{color:var(--dim); font-size:.88rem; margin-bottom:20px;}
+  .c-row{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 0; border-top:1px solid var(--border); font-size:.86rem;}
+  .c-row:first-of-type{border-top:none;}
+  .c-row span{color:var(--dim);}
+  .c-row a, .c-row b{color:var(--teal); font-weight:600; overflow-wrap:anywhere; min-width:0;}
+  .form-card{padding:30px;}
+  .f-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{font-size:.76rem; color:var(--dim); font-weight:600;}
+  .field input, .field select, .field textarea{background:var(--field-bg); border:1px solid var(--border); border-radius:10px;
+    padding:11px 12px; color:var(--text); font-family:var(--body); font-size:.88rem; outline:none;}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dimmer); opacity:1;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(51,224,199,.14);}
+  .field textarea{resize:vertical; min-height:90px;}
+  .field select option{background:var(--bg-soft); color:var(--text);}
+  .form-note{font-size:.76rem; color:var(--dimmer); margin-top:10px;}
+  footer{text-align:center; padding:30px 24px; color:var(--dimmer); font-size:.78rem; border-top:1px solid var(--border);}
+  ::selection{background:var(--accent-soft); color:var(--ink);}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:4px;}
+  @media (max-width:860px){.contact-wrap{grid-template-columns:1fr;} .f-row{grid-template-columns:1fr;}}
+  @media (max-width:480px){.nav{padding:14px 16px;} .brand{font-size:.92rem;}}
+</style>
+<style>
+  /* Compact mobile typography for all content below the hero */
+  @media (max-width:480px){
+    .sec-head{margin:0 auto 26px;}
+    .sec-eyebrow{font-size:.58rem; margin-bottom:6px;}
+    .sec-head h2{font-size:1.3rem;}
+    .sec-head p{font-size:.76rem;}
+
+    #team{padding:56px 18px;}
+    .tcard{padding:16px 14px; text-align:center;}
+    .t-avatar{width:38px; height:38px; font-size:.9rem; margin:0 auto 10px; border-radius:11px;}
+    .t-name{font-size:.92rem;}
+    .t-role{font-size:.7rem; margin-top:2px;}
+    .t-bio{font-size:.74rem; margin-top:8px; line-height:1.45;}
+    .t-skills{gap:5px; margin-top:10px; justify-content:center;}
+    .chip{font-size:.58rem; padding:3px 8px;}
+    .t-links{gap:7px; margin-top:10px; justify-content:center;}
+    .t-links a{font-size:.62rem; padding:4px 8px;}
+
+    #services{padding:22px 18px 56px;}
+    .svc{padding:16px 14px; text-align:center;}
+    .svc-icon{margin:0 auto; width:36px; height:36px;}
+    .svc h3{font-size:.88rem; margin-top:8px;}
+    .svc p{font-size:.74rem; margin-top:5px; line-height:1.45;}
+
+    #process{padding:22px 18px 56px;}
+    .proc{padding:14px 12px;}
+    .proc-num{font-size:.58rem; padding:4px 8px;}
+    .proc h3{font-size:.84rem; margin-top:6px;}
+    .proc p{font-size:.72rem; margin-top:5px; line-height:1.45;}
+
+    #work{padding:22px 18px 56px;}
+    .proj-info{padding:16px 14px; text-align:center;}
+    .proj-info h3{font-size:.98rem;}
+    .proj-info p{font-size:.74rem; margin-top:6px; line-height:1.45;}
+    .proj-chips{gap:6px; margin-top:10px; justify-content:center;}
+    .proj-chip{font-size:.6rem; padding:5px 10px;}
+    .proj-live{justify-content:center; font-size:.68rem;}
+    .proj-cta{font-size:.72rem; margin:0 auto;}
+
+    #tech h2{font-size:1.15rem;}
+    .tech-tile span{font-size:.58rem;}
+
+    .sec-head + .contact-wrap, .contact-wrap{margin-top:0;}
+    .contact-card{padding:16px 14px; text-align:center!important;}
+    .contact-card h3{font-size:.92rem;}
+    .c-row{font-size:.72rem; padding:8px 0; display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; text-align:center!important;}
+    .c-row span{width:100%; text-align:center!important;}
+    .c-row a, .c-row b{text-align:center!important;}
+    .form-card{padding:16px 14px; text-align:center;}
+    .field{text-align:left;}
+    .field label{font-size:.68rem;}
+    .field input, .field select, .field textarea{font-size:.8rem;}
+    .form-note{font-size:.66rem;}
+    footer{font-size:.66rem; padding:18px 18px;}
+  }
+</style>
+<section id="contact">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Let's Talk</div>
+    <h2>Let's Build Something Great — Wherever You Are</h2>
+    <p>Available for projects across India and internationally, with async-friendly communication across time zones.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-card glass">
+      <h3>Reach us directly</h3>
+      <p>Pick whichever works for you.</p>
+      <div class="c-row"><span>Email</span><a href="mailto:thenmozhivijayan70@gmail.com">thenmozhivijayan70@gmail.com</a></div>
+      <div class="c-row"><span>Email (alt.)</span><a href="mailto:kanimozhiparthiban12@gmail.com">kanimozhiparthiban12@gmail.com</a></div>
+      <div class="c-row"><span>Phone / WhatsApp</span><b>+91 93446 00340</b></div>
+      <div class="c-row"><span>LinkedIn</span><a href="https://linkedin.com/in/thenmozhivijayan13" target="_blank" rel="noopener">Thenmozhi V</a></div>
+      <div class="c-row"><span>GitHub</span><a href="https://github.com/Thenmozhivijayan" target="_blank" rel="noopener">@Thenmozhivijayan</a></div>
+    </div>
+    <form class="form-card glass" id="inquiryForm">
+      <h3 style="font-family:var(--disp); margin-bottom:16px; color:var(--ink);">Tell us about your project</h3>
+      <div class="f-row">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" required placeholder="Your name"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" required placeholder="you@email.com"></div>
+      </div>
+      <div class="f-row">
+        <div class="field"><label for="f-country">Location</label>
+          <select id="f-country"><option>India</option><option>International</option></select>
+        </div>
+        <div class="field"><label for="f-type">Project type</label>
+          <select id="f-type"><option>Business website</option><option>E-commerce store</option><option>Web app</option><option>Automation / QA</option><option>Dashboard / Data</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="field full" style="margin-bottom:14px;">
+        <label for="f-budget">Budget range</label>
+        <select id="f-budget"><option>Under ₹25,000 / $300</option><option>₹25,000–₹1,00,000 / $300–$1,200</option><option>₹1,00,000+ / $1,200+</option><option>Not sure yet</option></select>
+      </div>
+      <div class="field full" style="margin-bottom:16px;">
+        <label for="f-msg">Project details</label>
+        <textarea id="f-msg" placeholder="What are you looking to build?"></textarea>
+      </div>
+      <a class="btn btn-primary" href="#" id="sendBtn" style="width:100%; justify-content:center;">Send via email →</a>
+      <p class="form-note">Opens your email app with everything filled in — nothing is sent from this page directly.</p>
+    </form>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Techthree Innovations — Three Minds, One Vision.</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile nav
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ navLinks.classList.remove('open'); }); });
+
+  // light / dark mode toggle
+  var themeToggle = document.getElementById('themeToggle');
+  function applyThemeIcon(){
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeToggle.textContent = isLight ? '☀' : '🌙';
+  }
+  applyThemeIcon();
+  themeToggle.addEventListener('click', function(){
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if(isLight){
+      document.documentElement.removeAttribute('data-theme');
+    }else{
+      document.documentElement.setAttribute('data-theme','light');
+    }
+    try{ localStorage.setItem('ttiTheme', isLight ? 'dark' : 'light'); }catch(e){}
+    applyThemeIcon();
+  });
+
+  // build mailto on send
+  document.getElementById('sendBtn').addEventListener('click', function(e){
+    var name = document.getElementById('f-name').value || '(no name provided)';
+    var email = document.getElementById('f-email').value || '(no email provided)';
+    var country = document.getElementById('f-country').value;
+    var type = document.getElementById('f-type').value;
+    var budget = document.getElementById('f-budget').value;
+    var msg = document.getElementById('f-msg').value || '(no details provided)';
+    var body = 'Name: ' + name + '\nEmail: ' + email + '\nLocation: ' + country +
+      '\nProject type: ' + type + '\nBudget: ' + budget + '\n\nDetails:\n' + msg;
+    var href = 'mailto:thenmozhivijayan70@gmail.com?subject=' + encodeURIComponent('New project inquiry — ' + name) +
+      '&body=' + encodeURIComponent(body);
+    e.currentTarget.setAttribute('href', href);
+  });
+</script>
+</body>
+</html>
